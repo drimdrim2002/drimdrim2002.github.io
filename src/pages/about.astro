@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE, STACK_GROUPS } from '../data/profile';
+---
+
+<BaseLayout
+  title="소개 — Brown"
+  description="문제 정의부터 현장 적용까지 전 과정을 다루는 조합최적화 엔지니어 Brown의 배경, 전문 영역, 도구 및 연락처입니다."
+>
+  <article class="container page-wrap">
+    <p class="updated-meta mono">About me</p>
+    <h1 class="page-title">Brown</h1>
+
+    <div class="prose">
+      <p>
+        물류·SCM 도메인에서 10년 이상 일하며, <strong>문제 정의부터 현장 적용까지 전 과정을 다루는 조합최적화 엔지니어(End-to-End Combinatorial Optimization Engineer)</strong>입니다.
+        복잡한 현실 문제를 분석해 조합최적화 모델로 정의하고, 솔버가 실제 업무 프로세스 안에서 작동하도록 설계하고 구현합니다.
+      </p>
+
+      <p>
+        회사에서는 차량 배차 최적화 솔루션을 개발합니다.
+        주문 마감(cut-off) 이후에도 제품·차량 정보가 변하는 환경에 대응하는 배차 프로세스 설계, 콜드체인 신선박스 배송 및 회수 정책,
+        대형 부품·제품의 3D 제원(가로, 세로, 높이) 적재, 운송사별 지역·차종 요율표를 반영한 비용 최소화 등 고객사별 요구 사항을 다룹니다.
+      </p>
+
+      <p>
+        알고리즘 측면에서는 외부 LP/MIP 라이브러리 없이 C++17로 Set Covering·Set Partitioning 전용 MIP 솔버(<a href="https://github.com/drimdrim2002/scsp-solver" target="_blank" rel="noopener noreferrer"><code>scsp-solver</code></a>)를 개발한
+        <strong>MIP(혼합정수계획법)</strong> 역량과, ALNS·Simulated Annealing·OptaPlanner/Timefold 기반 메타휴리스틱 및
+        독립 해 검증기 설계 경험을 갖추고 있습니다.
+      </p>
+
+      <p>
+        회사 밖에서도 일상의 조합최적화 문제를 찾아 솔루션으로 구현합니다.
+      </p>
+
+      <ul>
+        <li>
+          <strong>병원 간호사 교대근무 스케줄링</strong> — 매달 4~8시간 걸리는 엑셀 근무표 작성을 자동화하기 위해
+          <a href="https://everyshift.co.kr" target="_blank" rel="noopener noreferrer">everyshift.co.kr</a>을 개발해 배포했습니다.
+        </li>
+        <li>
+          <strong>프로야구 정규시즌 일정 편성</strong> — 10개 구단 리그 일정을 모델링해
+          <a href="https://schedulelab.kr" target="_blank" rel="noopener noreferrer">schedulelab.kr</a> 스튜디오를 배포하고,
+          KBO에 전화해 제안했습니다.
+        </li>
+        <li>
+          <strong>조선소 블록 배치·스케줄링 1등 해법 스터디 (OGC 2026)</strong> — 2D 다각형 기하 충돌과 시간 스케줄링이 결합된 최적화 경진대회 1등 해법(<code>tishii24/ogc2026</code>)을
+          스터디하며 정리한 내용을 <a href="https://github.com/drimdrim2002/ogc-2026-1st-review" target="_blank" rel="noopener noreferrer">108쪽 한국어 해설서</a>로 공개했습니다.
+        </li>
+      </ul>
+
+      <p>
+        클라우드 인프라와 프론트엔드 UI는 주 전문 분야가 아니지만, AI 개발 도구를 활용해 최적화 워크로드에 맞는 탄력적 인프라
+        (Google Cloud Run, AWS Lambda 등) 구성과 실사용 UI(회원가입, 마스터 설정, 워크플로우, 대시보드, 결과 비교)를 구현합니다.
+        솔버 설계와 모델링에 대한 구체적인 기록은 <a href="/writing">글</a>에 남기고 있습니다.
+      </p>
+
+      <h2>주요 도구 및 역량</h2>
+
+      <div class="stack-table">
+        {STACK_GROUPS.map((g) => (
+          <div class="st-row">
+            <div class="st-lbl">{g.label}</div>
+            <div class="st-val mono">{g.items.join(' · ')}</div>
+          </div>
+        ))}
+      </div>
+
+      <h2>경력 및 연락처</h2>
+
+      <div class="callout">
+        <p>
+          보안상 개인 페이지에는 재직 회사명과 실명을 표기하지 않았습니다.
+          공개 코드는 <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>에서 확인할 수 있으며,
+          경력 문의나 기술 교류는 <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>로 연락할 수 있습니다.
+          영문 요약 페이지는 <a href="/en">/en</a>에 있습니다.
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding-top: 44px;
+  }
+
+  .updated-meta {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin: 0 0 8px;
+  }
+
+  .page-title {
+    margin: 0 0 24px;
+    font-size: 1.7rem;
+    font-weight: 300;
+    color: var(--ink-strong);
+  }
+
+  .stack-table {
+    margin: 14px 0 24px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .st-row {
+    display: grid;
+    grid-template-columns: 185px 1fr;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid #eef0f3;
+    align-items: baseline;
+  }
+
+  .st-lbl {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-strong);
+  }
+
+  .st-val {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .st-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

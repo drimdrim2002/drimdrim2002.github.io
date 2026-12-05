@@ -1,0 +1,202 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const allTags = Array.from(new Set(posts.flatMap((p) => p.data.tags))).sort();
+
+function formatDate(d: Date) {
+  return d.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout
+  title="글 — Brown"
+  description="차량 배차, 프로세스 설계, 스케줄링, 최적화 경진대회 해법 분석에 대한 공개 기록입니다."
+>
+  <section class="container page-wrap">
+    <div class="page-head">
+      <h1 class="page-title">글</h1>
+      <a href="/rss.xml" class="rss-link mono">RSS</a>
+    </div>
+    <p class="page-intro">
+      현실의 조합최적화 문제를 분석·모델링하고, 다양한 도메인에 적용하며 정리한 공개 기록입니다.
+    </p>
+
+    <div class="filter-bar mono">
+      <button type="button" class="f-btn is-active" data-filter-tag="all">#전체 ({posts.length})</button>
+      {allTags.map((tag) => (
+        <button type="button" class="f-btn" data-filter-tag={tag}>#{tag}</button>
+      ))}
+    </div>
+
+    <div class="post-feed">
+      {posts.map((post) => (
+        <article class="post-entry" data-post-tags={post.data.tags.join(',')}>
+          <a href={`/writing/${post.id}`} class="post-link">
+            <h2 class="post-title">{post.data.title}</h2>
+            <p class="post-excerpt">{post.data.summary}</p>
+            <div class="meta-line">
+              <time datetime={formatDate(post.data.date)}>{formatDate(post.data.date)}</time>
+              <span>·</span>
+              <span>{post.data.readingMinutes}분 읽기</span>
+              {post.data.tags.length > 0 && (
+                <>
+                  <span>·</span>
+                  <span>{post.data.tags.map((t) => `#${t}`).join(' ')}</span>
+                </>
+              )}
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <p class="empty-msg" id="empty-msg" hidden>선택한 태그에 해당하는 글이 없습니다.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  const tagBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-tag]'));
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('.post-entry'));
+  const emptyMsg = document.getElementById('empty-msg');
+
+  tagBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const activeTag = btn.dataset.filterTag || 'all';
+      tagBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      let shown = 0;
+      rows.forEach((row) => {
+        const pTags = (row.dataset.postTags || '').split(',');
+        const visible = activeTag === 'all' || pTags.includes(activeTag);
+        row.hidden = !visible;
+        if (visible) shown++;
+      });
+      if (emptyMsg) emptyMsg.hidden = shown > 0;
+    });
+  });
+</script>
+
+<style>
+  .page-wrap {
+    padding-top: 44px;
+  }
+
+  .page-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 300;
+    color: var(--ink-strong);
+  }
+
+  .rss-link {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    border-bottom: 1px solid transparent;
+  }
+
+  .rss-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .page-intro {
+    margin: 0 0 24px;
+    font-size: 0.96rem;
+    color: var(--ink-muted);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0 14px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.78rem;
+  }
+
+  .f-btn {
+    border: 0;
+    background: transparent;
+    padding: 2px 4px;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--ink-muted);
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+  }
+
+  .f-btn:hover {
+    color: var(--accent);
+  }
+
+  .f-btn.is-active {
+    color: var(--ink-strong);
+    border-bottom-color: var(--ink-strong);
+    font-weight: 600;
+  }
+
+  .post-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .post-entry {
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .post-entry[hidden] {
+    display: none;
+  }
+
+  .post-entry:hover {
+    border-color: var(--accent);
+    background: #fcfdfe;
+  }
+
+  .post-link {
+    display: block;
+    padding: 18px 20px;
+    color: inherit;
+  }
+
+  .post-title {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink-strong);
+  }
+
+  .post-entry:hover .post-title {
+    color: var(--accent);
+  }
+
+  .post-excerpt {
+    margin: 0 0 12px;
+    font-size: 0.93rem;
+    color: var(--ink);
+    line-height: 1.72;
+  }
+
+  .empty-msg {
+    color: var(--ink-muted);
+    padding: 32px 0;
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Personal Editorial Minimalist System (Korean Main + /en Summary)
+   Structure inspired by Ryan O'Neil · Typography & Palette inspired by Niels Wouda
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f5f7fa;
+  --ink: #42464c;
+  --ink-strong: #222324;
+  --ink-muted: #69707a;
+  --accent: #2077b2;
+  --accent-visited: #5e669c;
+  --emerald: #2a7f62;
+  --amber: #b36b1e;
+  --rose: #b83b3b;
+
+  --rule: #d3d6db;
+  --rule-dark: #42464c;
+
+  --font-sans: 'Pretendard Variable', 'Pretendard', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --container: 780px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--ink);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang='ko'] body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.82;
+  font-weight: 400;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Calm Light-Weight Editorial Typography (Niels Wouda inspired) */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink-strong);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 1.65rem;
+  font-weight: 300;
+}
+
+h2 {
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+h3 {
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+
+p {
+  margin: 0 0 1.25em;
+}
+
+strong {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Links: Niels Wouda cerulean blue with subtle underline */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--ink-strong);
+}
+
+.text-link {
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+}
+
+.text-link:hover {
+  color: var(--ink-strong);
+  border-bottom-color: var(--accent);
+}
+
+/* Callout Block (Niels Wouda signature #f5f7fa with 4px left rule) */
+.callout {
+  background: var(--surface);
+  border-left: 4px solid var(--rule);
+  padding: 18px 22px;
+  margin: 24px 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.78;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* Minimal Hairline Button */
+.btn-minimal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--ink-strong);
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-minimal:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+
+.btn-minimal.is-active {
+  border-color: var(--ink-strong);
+  background: var(--ink-strong);
+  color: #ffffff;
+}
+
+/* Section Divider Heading */
+.sec-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 52px 0 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sec-heading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink-strong);
+}
+
+.sec-heading-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.sec-heading-link:hover {
+  color: var(--accent);
+}
+
+/* Subtle Meta */
+.meta-line {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Long-form Prose (Writing & Case Studies) */
+.prose {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.prose h2 {
+  margin: 2.3em 0 0.75em;
+  font-size: 1.26rem;
+  font-weight: 500;
+  color: var(--ink-strong);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.prose h3 {
+  margin: 1.8em 0 0.55em;
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--ink-strong);
+}
+
+.prose p {
+  margin: 0 0 1.35em;
+}
+
+.prose a {
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+}
+
+.prose a:hover {
+  color: var(--ink-strong);
+  border-bottom-color: var(--accent);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.4em;
+  padding-left: 1.45em;
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+}
+
+.prose blockquote {
+  margin: 1.6em 0;
+  padding: 16px 20px;
+  border-left: 4px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose pre {
+  margin: 1.5em 0;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface) !important;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.prose :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--surface);
+  border: 1px solid #e6e9ee;
+  font-size: 0.88em;
+  color: var(--ink-strong);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6em 0;
+  font-size: 0.92rem;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  text-align: left;
+}
+
+.prose th {
+  background: var(--surface);
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 0;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+  .sec-heading {
+    margin: 40px 0 16px;
+  }
+}

@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<BaseLayout
+  title="Brown — End-to-End Combinatorial Optimization Engineer"
+  description="English summary of Brown — End-to-End Combinatorial Optimization Engineer specializing in problem formulation, operational process design, VRP, MIP, and scheduling."
+  lang="en"
+>
+  <article class="container en-wrap">
+    <p class="en-meta mono">English Summary · <a href="/" class="text-link">한국어 메인 페이지 →</a></p>
+
+    <h1 class="en-title">Hi, I’m Brown.</h1>
+
+    <div class="prose">
+      <p>
+        I’m an <strong>End-to-End Combinatorial Optimization Engineer</strong> with over 10 years in logistics and supply chain.
+        Beyond solving combinatorial optimization problems, I focus on uncovering hidden ones, formulating them clearly, and
+        designing processes that actually work in day-to-day operations.
+      </p>
+
+      <h2>At Work — Vehicle Routing &amp; Operational Process Design</h2>
+      <p>
+        I develop vehicle routing optimization solutions and design the operational processes needed to run them in practice:
+      </p>
+      <ul>
+        <li>
+          <strong>Real-world dispatch is different from solving a static problem.</strong>
+          <ul>
+            <li>
+              Even after order cut-off, product details and warehouse vehicle availability can change.
+              I design and apply dispatch processes that let the solver adapt smoothly in these conditions.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Every client has unique requirements.</strong>
+          <ul>
+            <li>
+              Cold-chain clients deliver goods in reusable containers (like Coupang’s fresh boxes) and need a matching reverse-logistics policy to collect them back.
+            </li>
+            <li>
+              Manufacturers of oversized parts and products must consider both item and truck dimensions (length, width, height); simple volume summation cannot tell whether cargo fits.
+            </li>
+            <li>
+              Each carrier has different rate tables by delivery region and truck size, which must be factored in to minimize transport cost.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>Outside Work — Everyday Optimization Problems</h2>
+      <p>
+        Outside work, I look for combinatorial optimization problems in everyday domains and ship working software:
+      </p>
+      <ul>
+        <li>
+          <strong>Hospital Nurse Rostering</strong> (<a href="https://everyshift.co.kr" target="_blank" rel="noopener noreferrer">everyshift.co.kr</a>)
+          <ul>
+            <li>
+              Enforces Ministry of Health and Welfare shift guidelines while balancing night and holiday workload fairness
+              and individual shift preferences across nurses.
+            </li>
+            <li>
+              Uses a rolling-horizon plan rather than isolated monthly optimization so workload stays equitable over time across the full period.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Pro Baseball League Scheduling Studio</strong> (<a href="https://schedulelab.kr" target="_blank" rel="noopener noreferrer">schedulelab.kr</a>)
+          <ul>
+            <li>
+              Modeled shared Jamsil stadium exclusivity, home/away streak limits, consecutive matchup bans, and pinned holiday home
+              obligations while minimizing travel count, distance, and holiday game imbalance across all 10 clubs.
+            </li>
+            <li>
+              Built the full season workflow (primary schedule, rainout logging, Sept–Oct rescheduling, manual edits, and snapshot
+              comparison) and called KBO to pitch it.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Study Notes — Shipyard Block Scheduling (OGC 2026)</strong> — Studied the 1st-place Rust solver (<code>tishii24/ogc2026</code>)
+          for 2D polygonal shipyard bay scheduling and documented the analysis in a
+          <a href="https://github.com/drimdrim2002/ogc-2026-1st-review" target="_blank" rel="noopener noreferrer">108-page Korean study guide</a>.
+        </li>
+      </ul>
+
+      <h2>What I Do End-to-End</h2>
+      <ul>
+        <li>
+          <strong>Problem Formulation</strong> — Turning ambiguous operational rules into clear combinatorial optimization models.
+        </li>
+        <li>
+          <strong>Operational Process Design</strong> — Designing workflows around the solver that absorb order/fleet fluctuations and manual overrides.
+        </li>
+        <li>
+          <strong>Solvers (MIP &amp; Metaheuristics)</strong> — From a clean-room C++17 SC/SPP MIP solver (<a href="https://github.com/drimdrim2002/scsp-solver" target="_blank" rel="noopener noreferrer"><code>scsp-solver</code></a>) to ALNS, Simulated Annealing, OptaPlanner, and independent solution validators.
+        </li>
+        <li>
+          <strong>On-Demand Infra &amp; Operator UI</strong> — Not my primary specialties, yet with modern AI tooling I ship bursty-compute serverless infra (Google Cloud Run, AWS Lambda) and practical operator UIs (auth, master data, dashboards, result comparison).
+        </li>
+      </ul>
+
+      <div class="callout">
+        <p>
+          <strong>Why this page is written this way:</strong> An engineer’s profile shouldn’t just be a static list of project
+          names and one-line summaries — it should show what you are genuinely good at and what you can build end-to-end.
+        </p>
+        <p style="margin-top: 10px;">
+          Open to optimization engineering roles (Korea or global) and operations research conversations.
+          Public code is on <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>,
+          and you can reach me at <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .en-wrap {
+    padding-top: 42px;
+  }
+
+  .en-meta {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+  }
+
+  .en-title {
+    margin: 0 0 22px;
+    font-size: 1.7rem;
+    font-weight: 300;
+    color: var(--ink-strong);
+  }
+</style>

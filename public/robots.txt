@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drimdrim2002.github.io/sitemap-index.xml

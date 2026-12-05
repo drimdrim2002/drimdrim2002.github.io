@@ -1,0 +1,274 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE } from '../data/profile';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+function formatDate(d: Date) {
+  return d.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout
+  title="Brown — 조합최적화 엔지니어"
+  description="물류·SCM 차량 배차, 프로세스 설계, MIP, 스케줄링 등 현실의 조합최적화 문제를 설계하고 구현하는 Brown의 개인 페이지입니다."
+>
+  <div class="container home-wrap">
+    <!-- 1. 1인칭 자기소개 -->
+    <section class="bio-section">
+      <h1 class="bio-title">안녕하세요, Brown입니다.</h1>
+
+      <div class="bio-copy">
+        <p>
+          물류·SCM 도메인에서 10년 넘게 일하며, <strong>문제 정의부터 현장 적용까지 전 과정을 다루는 조합최적화 엔지니어(End-to-End Combinatorial Optimization Engineer)</strong>입니다.
+          조합최적화 문제를 푸는 것에 그치지 않고, 보이지 않는 조합최적화 문제를 찾아 정의하고 실제 업무에서 작동하는 프로세스를 설계하는 데 관심이 많습니다.
+        </p>
+
+        <p class="work-lead">
+          <strong>회사 안에서는</strong> 차량 배차 최적화 솔루션을 개발하고, 이를 실제 배차 업무에 적용하는
+          <strong>프로세스</strong>를 설계합니다.
+        </p>
+
+        <ul class="context-list work-nested">
+          <li>
+            <strong>실제 배차는 문제를 푸는 것과 다릅니다.</strong>
+            <ul class="sub-list">
+              <li>
+                현장에서는 주문 마감(cut-off) 이후에도 제품 정보와 창고 차량 정보가 변할 수 있습니다.
+                이런 환경에서도 솔버가 유연하게 대처할 수 있는 배차 프로세스를 설계하고 적용합니다.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>모든 고객은 고유의 요구 사항을 가지고 있습니다.</strong>
+            <ul class="sub-list">
+              <li>
+                콜드체인 고객은 쿠팡의 신선박스와 같은 용기에 제품을 담아 배송해야 합니다.
+                동시에 이를 회수하는 배송 정책도 필요합니다.
+              </li>
+              <li>
+                대형 부품 및 제품을 생산하는 고객은 제품과 트럭의 제원(가로, 세로, 높이)을 고려해야 합니다.
+                단순한 부피 합산만으로 제품 적재 가능 여부를 알 수 없습니다.
+              </li>
+              <li>
+                운송사마다 배송 지역, 트럭 크기에 따른 요율표가 다르며 이를 고려해 배송 비용을 최소화해야 합니다.
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <p class="work-lead">
+          <strong>회사 밖에서는</strong> 일상의 조합최적화 문제를 찾아 솔루션으로 구현합니다.
+        </p>
+
+        <ul class="context-list work-nested">
+          <li>
+            <strong>간호사 업무 배정 서비스</strong> (<a href="https://everyshift.co.kr" target="_blank" rel="noopener noreferrer" class="text-link">everyshift.co.kr</a>)
+            <ul class="sub-list">
+              <li>
+                보건복지부 가이드라인을 준수하고, 간호사별 야간·공휴일 근무 부담 형평성과 개인 선호·기피 근무를 반영했습니다.
+              </li>
+              <li>
+                해당 월만 따로 최적화하는 방식이 아니라 Rolling Plan으로 시간이 지나면서 전체 기간에 걸쳐 공평하게 업무를 배정하도록 설계했습니다.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>프로야구 정규시즌 일정 편성 스튜디오</strong> (<a href="https://schedulelab.kr" target="_blank" rel="noopener noreferrer" class="text-link">schedulelab.kr</a>)
+            <ul class="sub-list">
+              <li>
+                잠실 공유 구장 충돌 방지, 홈·원정 연전 한도, 연속 동일 대진 금지, 개막전·어린이날 홈 의무를 제약으로 두고
+                구단별 이동 횟수·이동거리·공휴일 경기 편차를 최소화했습니다.
+              </li>
+              <li>
+                개막~8월 말 1차 편성, 우천 취소 기록, 9~10월 재편성과 수동 수정·스냅샷 비교 UI까지 구현해 배포했고,
+                KBO에 전화해 제안했습니다.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. 전 과정 역량 -->
+    <section class="cap-section">
+      <div class="sec-heading">
+        <h2>처음부터 끝까지 할 수 있는 일</h2>
+      </div>
+
+      <ul class="cap-list">
+        <li>
+          <strong>문제 분석 및 정의</strong> — 모호한 현장 규칙을 조합최적화 문제로 구조화합니다.
+        </li>
+        <li>
+          <strong>운영 프로세스 설계</strong> — 주문·차량 변동과 수동 조정을 흡수하는 솔버 앞뒤 업무 절차를 설계합니다.
+        </li>
+        <li>
+          <strong>솔버 구현 (MIP · 메타휴리스틱)</strong> — <a href="https://github.com/drimdrim2002/scsp-solver" target="_blank" rel="noopener noreferrer" class="text-link"><code>scsp-solver</code></a>(SC/SPP MIP)부터 ALNS·Simulated Annealing·OptaPlanner 및 독립 해 검증기까지 구현합니다.
+        </li>
+        <li>
+          <strong>온디맨드 인프라 &amp; UI</strong> — 주 전문 분야는 아니지만 AI 개발 도구를 활용해 간헐적 고성능 연산용 서버리스 인프라(Google Cloud Run, AWS Lambda)와 실사용 UI(회원가입·마스터 설정·대시보드·결과 비교)까지 배포합니다.
+        </li>
+      </ul>
+
+      <div class="callout">
+        <p>
+          <strong>이 페이지를 쓴 이유:</strong> 개인 소개 페이지가 프로젝트 이름과 한 일을 요약해 나열하는 데 그쳐서는 안 된다고 생각합니다.
+          무엇을 잘하고 어디까지 구현할 수 있는지 역량을 보여주기 위해 이 페이지를 작성했습니다.
+        </p>
+        <p style="margin-top: 10px;">
+          국내·해외 최적화 엔지니어링 포지션 논의와 OR·알고리즘 교류를 환영합니다.
+          공개 코드는 <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>에서 볼 수 있으며,
+          <a href={`mailto:${PROFILE.email}`} class="text-link">{PROFILE.email}</a>로 연락할 수 있습니다.
+          <span class="en-hint">(<a href="/en" class="text-link">English Summary →</a>)</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. 글 피드 (Writing) -->
+    <section>
+      <div class="sec-heading">
+        <h2>글</h2>
+        <a href="/writing" class="sec-heading-link">전체 보기 →</a>
+      </div>
+
+      <div class="post-feed">
+        {posts.map((post) => (
+          <article class="post-entry">
+            <a href={`/writing/${post.id}`} class="post-link">
+              <h3 class="post-title">{post.data.title}</h3>
+              <p class="post-excerpt">{post.data.summary}</p>
+              <div class="meta-line">
+                <time datetime={formatDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                <span>·</span>
+                <span>{post.data.readingMinutes}분 읽기</span>
+                {post.data.tags.length > 0 && (
+                  <>
+                    <span>·</span>
+                    <span>{post.data.tags.map((t) => `#${t}`).join(' ')}</span>
+                  </>
+                )}
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .home-wrap {
+    padding-top: 44px;
+  }
+
+  .bio-title {
+    margin: 0 0 18px;
+    font-size: 1.65rem;
+    font-weight: 300;
+    color: var(--ink-strong);
+  }
+
+  .bio-copy p,
+  .cap-lead {
+    font-size: 1rem;
+    line-height: 1.84;
+    color: var(--ink);
+    margin: 0 0 1.15em;
+  }
+
+  .work-lead {
+    margin-bottom: 0.6em !important;
+  }
+
+  .context-list,
+  .cap-list {
+    margin: 0 0 1.35em;
+    padding-left: 1.35em;
+    color: var(--ink);
+    line-height: 1.82;
+    font-size: 0.97rem;
+  }
+
+  .work-nested {
+    padding-left: 1.6em;
+    border-left: 2px solid #eef0f3;
+    margin-left: 0.25em;
+  }
+
+  .sub-list {
+    margin: 0.4em 0 0.8em;
+    padding-left: 1.25em;
+    list-style-type: circle;
+  }
+
+  .sub-list li {
+    margin-bottom: 0.45em;
+  }
+
+  .context-list li,
+  .cap-list li {
+    margin-bottom: 0.7em;
+  }
+
+  .cap-list code {
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: var(--surface);
+    border: 1px solid #e6e9ee;
+    font-size: 0.86em;
+    color: var(--ink-strong);
+  }
+
+  .en-hint {
+    margin-left: 6px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .post-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .post-entry {
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    background: var(--bg);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .post-entry:hover {
+    border-color: var(--accent);
+    background: #fcfdfe;
+  }
+
+  .post-link {
+    display: block;
+    padding: 18px 20px;
+    color: inherit;
+  }
+
+  .post-title {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ink-strong);
+    line-height: 1.4;
+  }
+
+  .post-entry:hover .post-title {
+    color: var(--accent);
+  }
+
+  .post-excerpt {
+    margin: 0 0 12px;
+    font-size: 0.93rem;
+    color: var(--ink);
+    line-height: 1.72;
+  }
+</style>
